@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A late-’90s inspired personal MP3 player.">
+<title>Dialtone MP3</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="player.js"></script>
+</head>
+<body>
+<header class="top"><div class="top-inner"><span class="mark" aria-hidden="true">◉</span><strong>DIALTONE<span> / </span>MP3</strong><span class="version">VERSION 1.99</span></div></header>
+<main>
+<header class="intro"><p class="eyebrow">THE PERSONAL MUSIC TERMINAL</p><h1>Dialtone<span>.</span></h1><p class="subtitle">Your MP3 collection, with a late-’90s skin.</p></header>
+<div class="deck">
+<section class="window player" aria-labelledby="player-label">
+<header class="titlebar"><h2 id="player-label">◈ &nbsp; MP3 PLAYER</h2><span aria-hidden="true">▪ ▫ ▪</span></header>
+<div class="player-inner">
+<div class="screen"><div class="display"><div class="screen-label" id="play-state">NOW LOADED</div><div id="track-name">Midnight Modem</div><div id="track-artist">Dialtone Demos</div><div id="clock">00:00</div><div class="format"><span>MP3</span><span id="screen-duration">STEREO</span></div></div><div class="disc-area" aria-hidden="true"><div class="disc"></div></div></div>
+<div class="timeline"><input id="seek" type="range" min="0" max="100" value="0" step="0.1" aria-label="Playback position"><div><span id="elapsed">0:00</span><span id="duration">0:00</span></div></div>
+<div class="controls">
+<button id="previous" aria-label="Previous track" title="Previous track">⏮</button><button id="play" class="primary" aria-label="Play" title="Play">▶</button><button id="stop" aria-label="Stop" title="Stop">■</button><button id="next" aria-label="Next track" title="Next track">⏭</button>
+<label class="vol">VOL <input id="volume" type="range" min="0" max="100" value="65" aria-label="Volume"></label>
+</div>
+<div class="spectrum"><div class="spectrum-head"><span>SPECTRUM ANALYZER</span><span>20 Hz — 20 kHz</span></div><canvas id="spectrum" width="540" height="62" aria-label="Audio spectrum"></canvas></div>
+</div></section>
+<section class="window playlist" aria-labelledby="playlist-label">
+<header class="titlebar"><h2 id="playlist-label">≡ &nbsp; PLAYLIST</h2><span id="count">0 TRACKS</span></header>
+<div class="playlist-inner">
+<div class="columns"><span>#</span><span>TRACK / ARTIST</span><span>TIME</span><span></span></div>
+<ol id="tracks"></ol>
+<div class="upload" id="drop"><div class="upload-icon" aria-hidden="true">＋</div><strong>Drop MP3 files here</strong><span>or select songs from your computer</span><button id="browse" class="primary">＋ &nbsp; ADD MP3 FILES</button><input id="files" type="file" accept=".mp3,audio/mpeg" multiple hidden></div>
+<p class="status" id="notice" role="status">Your library is saved in this browser.</p>
+</div></section>
+</div>
+<footer><span><i></i> &nbsp; SYSTEM READY</span><span>DIALTONE MP3 &nbsp; / &nbsp; EST. 1999</span></footer>
+</main>
+<audio id="audio" preload="metadata"></audio>
+</body>
+</html>
